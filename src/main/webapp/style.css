@@ -1,0 +1,225 @@
+/* ==========================================================================
+ ============= */
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 1: VARIÁVEIS CSS E ESTILOS GLOBAIS]
+   
+   Usamos `:root` para declarar variáveis CSS. Isso é como criar "apelidos"
+   para valores que usamos muito (como cores). Se quisermos mudar o tema
+   do site, só precisamos alterar os valores aqui!
+
+   O seletor `*` (asterisco) é o "seletor universal". Ele aplica regras a
+   TODOS os elementos. `box-sizing: border-box;` é uma regra fundamental:
+   ela faz com que o `padding` e a `border` sejam incluídos na largura e
+   altura total do elemento, o que torna os layouts muito mais fáceis de
+   controlar.
+   -------------------------------------------------------------------------- */
+:root {
+    --cor-primaria: #ffd700;       /* Amarelo dourado, para destaque */
+    --cor-fundo: #1a1a2e;          /* Azul escuro, quase preto */
+    --cor-formulario: #16213e;    /* Azul um pouco mais claro para o form */
+    --cor-texto: #e9e9e9;          /* Cinza claro, para boa legibilidade */
+    --cor-borda: #0f3460;          /* Azul mais forte para bordas */
+    --cor-sucesso: #00ff7f;        /* Verde para o botão de enviar */
+    --cor-reset: #e94560;          /* Vermelho/rosa para o botão de limpar */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 2: ESTILIZANDO O CORPO (BODY) E A TIPOGRAFIA BÁSICA]
+   
+   Aqui definimos estilos para o `<body>`, que é o contêiner principal da
+   página.
+   - `font-family`: Define a família da fonte. Usamos uma lista de fontes
+     "sans-serif" (sem serifa) que são comuns em sistemas operacionais.
+   - `background-color` e `color`: Definem as cores de fundo e do texto,
+     usando as variáveis que criamos.
+   - `line-height`: Melhora a legibilidade do texto aumentando o espaço
+     entre as linhas.
+   -------------------------------------------------------------------------- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 3: ESTILIZANDO TÍTULOS E PARÁGRAFOS]
+   
+   Vamos dar um estilo básico para o cabeçalho do nosso formulário.
+   - `text-align: center;`: Centraliza o texto.
+   - `padding`: Adiciona um espaçamento interno para não ficar "colado"
+     nas bordas da tela.
+   -------------------------------------------------------------------------- */
+h1, p {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+h1 {
+    color: var(--cor-primaria);
+    margin-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 4: CENTRALIZANDO E ESTILIZANDO O CONTAINER DO FORMULÁRIO]
+
+   Para centralizar o formulário na tela e dar a ele uma aparência de "card":
+   - `max-width`: Impede que o formulário fique muito largo em telas grandes.
+   - `margin: 30px auto;`: A mágica da centralização! "30px" aplica
+     espaçamento em cima e embaixo, e "auto" ajusta as margens esquerda e
+     direita para serem iguais, centralizando o bloco.
+   - `padding`: Espaçamento interno para os elementos do formulário.
+   - `border-radius`: Arredonda as bordas do formulário.
+   -------------------------------------------------------------------------- */
+form {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--cor-formulario);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 5: AGRUPANDO CAMPOS COM FIELDSET E LEGEND]
+
+   O `<fieldset>` agrupa campos relacionados, e o `<legend>` é o seu título.
+   - `border`: Definimos uma borda sutil, usando a cor da nossa variável.
+   - `margin-bottom`: Adiciona um espaço abaixo de cada `fieldset`.
+   - Para o `legend`, aumentamos o peso da fonte (`font-weight`) e damos
+     uma cor de destaque para que ele pareça um título de seção.
+   -------------------------------------------------------------------------- */
+fieldset {
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--cor-primaria);
+    padding: 0 10px; /* Adiciona um respiro ao redor do texto da legenda */
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 6: ESTILIZAÇÃO GERAL DE LABELS E INPUTS]
+
+   Aqui criamos um padrão visual para a maioria dos campos de entrada.
+   - `label`: `display: block;` faz com que o rótulo ocupe toda a largura
+     disponível, empurrando o campo de entrada para a linha de baixo.
+   - `input[type="text"]`, etc: Usamos seletores de atributo para aplicar
+     estilos a vários tipos de `input` de uma só vez, além de `select` e
+     `textarea`.
+   - `width: 100%;` faz com que os campos ocupem todo o espaço do contêiner.
+   -------------------------------------------------------------------------- */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    color: var(--cor-texto);
+    font-size: 1em;
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 7: PSEUDO-CLASSES PARA INTERATIVIDADE (:focus)]
+
+   Uma pseudo-classe adiciona estilos a um elemento em um estado especial.
+   `:focus` é ativado quando o usuário clica ou navega (com a tecla Tab)
+   para um campo de formulário.
+   - `outline: none;`: Remove o contorno padrão do navegador.
+   - `border-color`: Mudamos a cor da borda para dar um feedback visual
+     claro de qual campo está ativo.
+   -------------------------------------------------------------------------- */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 5px var(--cor-primaria); /* Um brilho sutil */
+}
+
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 8: ESTILIZANDO BOTÕES]
+
+   Botões precisam de destaque e de parecerem "clicáveis".
+   - `cursor: pointer;`: Muda o cursor do mouse para uma "mãozinha".
+   - `transition`: Cria uma animação suave quando o botão muda de estado
+     (por exemplo, no `:hover`).
+   
+   Estilizamos os botões de `submit` e `reset` com cores diferentes para
+   criar uma hierarquia visual. O botão principal (`submit`) é mais chamativo.
+   -------------------------------------------------------------------------- */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-right: 10px; /* Espaço entre os botões */
+}
+
+button[type="submit"] {
+    background-color: var(--cor-sucesso);
+    color: #000;
+}
+
+button[type="reset"] {
+    background-color: var(--cor-reset);
+    color: var(--cor-texto);
+}
+
+/* O estado `:hover` é ativado quando o mouse está sobre o elemento */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px); /* Eleva o botão levemente */
+}
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 9: ESTILOS ESPECÍFICOS (Radio, Checkbox, etc)]
+
+   Alguns inputs não são caixas de texto e precisam de um tratamento diferente.
+   Para `radio` e `checkbox`, não os estilizamos diretamente (o que é complexo),
+   mas garantimos que o alinhamento com seus `labels` fique bom.
+   `display: inline-block` e `margin-right` ajudam a espaçar.
+   -------------------------------------------------------------------------- */
+input[type="radio"],
+input[type="checkbox"] {
+    /* Faz o checkbox/radio alinhar melhor com o texto do label */
+    vertical-align: middle; 
+    margin-right: 5px;
+}
+
+/* Faz com que o label ao lado do radio/checkbox não ocupe a linha inteira */
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline-block;
+    margin-bottom: 10px;
+}
