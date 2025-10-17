@@ -223,3 +223,23 @@ input[type="checkbox"] + label {
     display: inline-block;
     margin-bottom: 10px;
 }
+
+
+/* --------------------------------------------------------------------------
+   [CONCEITO 10: FEEDBACK DE VALIDAÇÃO COM JAVASCRIPT]
+
+   Estes estilos serão aplicados dinamicamente pelo JavaScript para
+   mostrar mensagens de erro ao usuário.
+   -------------------------------------------------------------------------- */
+.campo-com-erro {
+    border-color: var(--cor-reset) !important; /* !important para sobrescrever o :focus */
+    box-shadow: 0 0 5px var(--cor-reset) !important;
+}
+
+.mensagem-erro {
+    color: var(--cor-reset);
+    font-size: 0.9em;
+    margin-top: -10px; /* Puxa a mensagem para perto do campo */
+    margin-bottom: 10px;
+    display: block;
+}
